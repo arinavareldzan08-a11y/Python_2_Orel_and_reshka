@@ -150,7 +150,100 @@
 # ................................................................
 
 
-# ==== 12.19.2026 ====
+# ==== 26.12.2026 ====
+#функция с множеством аргкментов
 
+# def summator(*nums):
+#     rez = 1
+#     for num in nums:
+#         rez += num
+#     return rez
+# print(summator(1,2,3,4,5,6,7,8,9,10))
+
+
+# def intro(**data):        # ** - это словарь
+#     print("\nData type of argument: ", type(data))
+
+#     for key, value in data.items():
+#         print("{} is {}".format(key,value))
+
+# intro(Firstname="Ilya", Lastname="Pesterev", Age=34, Phone=89287207877)
+# intro(Firstname="Азамат", Lastname="Осман", Email="skywo@mail.ru", Country="Russia",Age=33, Phone=8999720788)
+
+# /////////////////////////////////////////////////////////////////
+# Игра домовой
+
+import random
+import time
+
+TASK_PULL=[
+    "Прибрать квартиру",
+    "Проверить трубы",
+    "Покормить собаку",
+    "Напугать жильцов",
+]
+PLACES_PULL=[101,102,103,104,105]
+day = []
+
+#генерация дня!
+def generate_day():
+    day = []
+    place_pull[PLACES_PULL[rendom.randint(0, len(PLACES_PULL) - 1)] for i in range(random.randint(3,7))]
+    for place in place_pull:
+        day.append({place:TASK_PULL[random.randint(0,len(TASK_PULL)) - 1]})
+        return day
+#отслежевать длительность времени
+def time(func):
+    def wrapper(*args, **kwargs):
+        start_time = time.time()
+        rezult = func(*args, **kwargs)
+        end_time = time.time()
+        prunt(f"Время выполнения:{end_time - start_time} сек.")
+        return rezult
+    return wrapper
+#логика игры
+def print_dey(day):
+    for task_and_plase in dey:
+        for plase, task in task_and_plase.itemes():
+            print(f"Задача:{task}, квартира:{place}")
+def start_day():
+    global_day
+    if len(dey) != 0:
+        print("День уже начался!")
+        return
+    day = generate_day()
+def complete_task(place, task)
+    global day
+    if {int(place): task} in day:
+        day.remove({int(place): task})
+        print("задача выполнена!")
+    else:
+        print("ошибка в напи сании задачи или кваритиры!")
+        print(f"задач осталось {len(day)}")
+@timer
+def complete_day():
+    global day
+    if len(day) == 0:
+        print("день не нвчат")
+        return
+    while len(day) != 0:
+        print_dey(day)
+        place, task = input("Введите через запятую квартиру и задачу:").split(",")
+        complete_task(place, task.strip())
+        print("День завершен!")
+#словаррь из команд и  методов
+methods = {
+    "Начать день":start_day,
+    "Выполните день": complete_day,
+    "Выход": lambda:exit(0)
+}
+#спросим пользователя, что он хочет сделать?
+while True:
+    for methods_name in methods.keys():
+        print(methods_name)
+    chose = input("Выберите действие:")
+    if chose not in methods.keys():
+        continue
+    methods[chose]()
 
 
